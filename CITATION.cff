@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use or fork this software, please cite it using the metadata below."
+type: software
+title: "finnet-formal: Machine-Checked Rules of Interbank Clearing and DebtRank"
+abstract: "Lean 4 proofs of the two fixed-point rules behind finnet-core: Eisenberg-Noe clearing and DebtRank as of Bardoscia et al. (2015)."
+authors:
+  - family-names: "Fernandez"
+    given-names: "Lucas"
+license: "Apache-2.0"
+repository-code: "https://github.com/chozco/finnet-formal"
+keywords:
+  - "lean4"
+  - "formal-verification"
+  - "systemic-risk"
+  - "financial-networks"
+  - "debtrank"
