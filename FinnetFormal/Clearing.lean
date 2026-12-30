@@ -9,7 +9,11 @@ public import Mathlib.Tactic.FieldSimp
 # What each bank ends up paying (Eisenberg and Noe, 2001)
 
 The rule is `Books.pay`. What `finnet-core` computes is `Books.round`, read from `src/contagion/clearing.rs` at
-`dd96fb2`. Here the numbers are exact: the engine rounds, and stops when each bank misses its own equation by less
+`dd96fb2`. Here the numbers are exact. The engine rounds, and stops when each bank misses its own equation by less than
+a tolerance plus a fixed floor: both are zero here.
+
+The theorems are about the share that is paid. Who defaults is another account in the engine, which also looks at the
+deposits.
 -/
 
 @[expose] public section
@@ -20,14 +24,15 @@ namespace FinnetFormal
 
 variable {ι : Type*} [Fintype ι]
 
-/-- What each node has and owes, as `clear` prepares it in `clearing.rs`.
+/-- What each node has and owes. For the banks, it is what `clear` prepares in `clearing.rs`.
 
 The two orders of payment only change `first` and `shared`:
 
 * at par: `first` is the deposits, and `shared` the interbank debt plus the other liabilities;
 * the other liabilities before: `first` is the deposits plus them, and `shared` only the interbank debt.
 
-The external node is one more node, with nothing to share out. -/
+The external node may owe, and in the engine it always pays: the loop only goes through the banks. Here it is one more
+node, with its debts in `owed` and **`shared` at 0**, which makes it pay everything. -/
 structure Books (ι : Type*) where
   /-- What is left of the external assets after the shock. -/
   assets : ι → ℝ
@@ -45,14 +50,14 @@ noncomputable def payable (b : Books ι) (s : ι → ℝ) (i : ι) : ℝ :=
   (b.assets i + ∑ j, s j * b.owed j i - b.first i) / b.shared i
 
 open Classical in
-/-- The rule of Eisenberg and Noe: each bank pays what it can, between nothing and everything. A node with nothing
-to share out pays everything. -/
+/-- The rule of Eisenberg and Noe: each bank pays what it can, between nothing and everything. A node with
+`shared` at 0 pays everything it owes in `owed`. -/
 noncomputable def pay (b : Books ι) (s : ι → ℝ) (i : ι) : ℝ :=
   if 0 < b.shared i then max 0 (min 1 (b.payable s i)) else 1
 
 open Classical in
-/-- One round of the loop of `clear`, in `clearing.rs`, with a tolerance of zero: a bank only goes down, and a node
-with nothing to share out is skipped. -/
+/-- One round of the loop of `clear`, in `clearing.rs`, with its tolerance and its floor at
+zero: a bank only goes down, and a node with nothing to share out is skipped. -/
 noncomputable def round (b : Books ι) (s : ι → ℝ) (i : ι) : ℝ :=
   if 0 < b.shared i then min (s i) (max 0 (b.payable s i)) else s i
 

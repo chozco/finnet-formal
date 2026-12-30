@@ -71,7 +71,7 @@ theorem paper_eq (pos : ∀ i j, 0 ≤ W i j) (nonneg : 0 ≤ init) (one : init 
       (by show (spread W init)^[n + 1] init i = _; rw [iterate_succ_apply']; rfl)
 
 /-- One round of the loop of `debtrank`, in `debtrank.rs`: one bank after another, and the ones that come after
-already see the new damage. -/
+already see the new damage. The engine stops when nothing changes by more than `1e-15`, and that is zero here. -/
 noncomputable def sweep [DecidableEq ι] (W : ι → ι → ℝ) (init : ι → ℝ) (order : List ι) (h : ι → ℝ) :
     ι → ℝ :=
   order.foldl (fun h i => update h i (spread W init h i)) h

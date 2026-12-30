@@ -8,7 +8,8 @@ public import Mathlib.Topology.Algebra.Monoid
 # How much equity the network destroys (DebtRank)
 
 The rule is `spread`, with the exposures `leverage`, read from `src/contagion/debtrank.rs` of `finnet-core` at
-`dd96fb2`. That the 2015 paper and the loop of the engine reach the same solution is in `FinnetFormal.Agreement`.
+`dd96fb2`. The nodes are only the banks: the external one has no equity and passes nothing on. That the 2015 paper and
+the loop of the engine reach the same solution is in `FinnetFormal.Agreement`.
 -/
 
 @[expose] public section
@@ -20,7 +21,7 @@ namespace FinnetFormal
 variable {ι : Type*}
 
 /-- What `i` lent to `j` over the equity of `i`. `owed j i` is what `j` owes to `i`. A bank without equity has a
-row of zeros, so it keeps its initial damage: `debtrank.rs` skips it. -/
+row of zeros, so it keeps its initial damage: `debtrank.rs` skips it. In the engine that damage is 0. -/
 noncomputable def leverage (owed : ι → ι → ℝ) (equity : ι → ℝ) (i j : ι) : ℝ :=
   if 0 < equity i then owed j i / equity i else 0
 
