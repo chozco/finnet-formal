@@ -31,3 +31,5 @@ jobs:
           build: true
           test: true
           leanchecker: true
+          # Without this it looks for a module with the name of the package, and there is none.
+          leanchecker-args: "FinnetFormal FinnetFormalTest"
