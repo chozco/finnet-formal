@@ -1,0 +1,25 @@
+name = "finnet-formal"
+version = "0.1.0"
+description = "Lean 4 proofs of the clearing and DebtRank rules used by finnet-core"
+keywords = ["systemic-risk", "financial-networks"]
+license = "Apache-2.0"
+licenseFiles = ["LICENSE", "NOTICE"]
+defaultTargets = ["FinnetFormal"]
+testDriver = "FinnetFormalTest"
+
+# A gap (`sorry`) is only a warning in Lean, so a warning stops the build.
+[leanOptions]
+warningAsError = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "FinnetFormal"
+
+[[lean_lib]]
+name = "FinnetFormalTest"

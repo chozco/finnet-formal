@@ -1,0 +1,35 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  proofs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      # `leanchecker` loads Mathlib once per thread, and the machine runs out of memory with more.
+      LEAN_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Mathlib is downloaded compiled. `leanchecker` checks every proof again, with the kernel alone.
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1.8.0
+        with:
+          auto-config: false
+          use-mathlib-cache: true
+          build: true
+          test: true
+          leanchecker: true
+          # Without this it looks for a module with the name of the package, and there is none.
+          leanchecker-args: "FinnetFormal FinnetFormalTest"
