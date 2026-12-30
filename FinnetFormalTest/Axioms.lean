@@ -21,3 +21,7 @@ Each theorem may rest only on the three axioms on which Mathlib rests. A gap sho
 /-- info: 'FinnetFormal.larger_shock_more_damage' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms FinnetFormal.larger_shock_more_damage
+
+/-- info: 'FinnetFormal.paper_and_engine_agree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FinnetFormal.paper_and_engine_agree

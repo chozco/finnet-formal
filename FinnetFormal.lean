@@ -1,5 +1,6 @@
 module
 
+public import FinnetFormal.Agreement
 public import FinnetFormal.Clearing
 public import FinnetFormal.DebtRank
 public import FinnetFormal.Rounds
