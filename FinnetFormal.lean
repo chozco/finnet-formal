@@ -1,3 +1,7 @@
+module
+
+public import FinnetFormal.Rounds
+
 /-!
 # The two rules of contagion of `finnet-core`
 
