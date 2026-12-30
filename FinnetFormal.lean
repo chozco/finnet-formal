@@ -1,5 +1,3 @@
-/-!
-# The two rules of contagion of `finnet-core`
+import Mathlib.Algebra.Order.Ring.Star
 
-Clearing payments (Eisenberg and Noe, 2001) and DebtRank (Bardoscia et al., 2015).
--/
+theorem gap : (1 : Int) = 1 + 0 := by sorry
